@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GramSetu – Bridging Rural India</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --brown: #6D4C41;
+      --brown-dark: #4E342E;
+      --brown-light: #A1887F;
+      --green: #2E7D32;
+      --green-light: #4CAF50;
+      --green-pale: #E8F5E9;
+      --cream: #F5EFE6;
+      --cream-dark: #EDE0D4;
+      --text: #2C1A12;
+      --text-light: #6B5B52;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 48px;
+      background: rgba(46, 125, 50, 0.97);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo .gram {
+      color: #C8A27C;
+    }
+
+    .nav-logo .setu {
+      color: #8BC34A;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      padding: 7px 16px;
+      gap: 8px;
+    }
+
+    .nav-search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 13px;
+      width: 180px;
+    }
+
+    .nav-search input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-search span {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+    }
+
+    .login-btn {
+      background: var(--brown);
+      color: white !important;
+      padding: 9px 22px;
+      border-radius: 24px;
+      font-weight: 600 !important;
+      font-size: 13px !important;
+      transition: background 0.2s !important;
+      position: relative;
+    }
+
+    .login-btn:hover {
+      background: var(--brown-dark) !important;
+      color: #fff !important;
+    }
+
+    .login-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .login-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+      min-width: 200px;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .login-dropdown:hover .login-dropdown-menu {
+      display: block;
+    }
+
+    .login-dropdown-menu a {
+      display: block;
+      padding: 13px 18px;
+      color: var(--text) !important;
+      text-decoration: none;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      border-bottom: 1px solid #f0e8e0;
+      transition: background 0.15s;
+    }
+
+    .login-dropdown-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .login-dropdown-menu a:hover {
+      background: var(--cream);
+      color: var(--brown) !important;
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav-dropdown>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+      min-width: 190px;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu {
+      display: block;
+    }
+
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 12px 18px;
+      color: var(--text) !important;
+      text-decoration: none;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      border-bottom: 1px solid #f0e8e0;
+      transition: background 0.15s;
+    }
+
+    .nav-dropdown-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-dropdown-menu a:hover {
+      background: var(--cream);
+      color: var(--brown) !important;
+    }
+
+    .nav-dropdown-menu .menu-label {
+      display: block;
+      padding: 8px 18px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #bbb;
+      pointer-events: none;
+      border-bottom: none;
+    }
+
+
+    .hero {
+      height: 100vh;
+      background-image: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 96px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      line-height: 1;
+    }
+
+    .hero-title .gram {
+      color: #C8A27C;
+    }
+
+    .hero-title .setu {
+      color: #8BC34A;
+    }
+
+    .hero-sub {
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 16px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 18px;
+      border-radius: 20px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn {
+      padding: 14px 32px;
+      border-radius: 32px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .hero-btn-primary {
+      background: var(--brown);
+      color: #fff;
+    }
+
+    .hero-btn-primary:hover {
+      background: var(--brown-dark);
+    }
+
+    .hero-btn-secondary {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .hero-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+
+    .stats-bar {
+      background: var(--brown);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .stat-item {
+      padding: 24px 48px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      flex: 1;
+      max-width: 220px;
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: #C8A27C;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 12px;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .section-title span {
+      color: var(--green);
+    }
+
+    .section-desc {
+      margin-top: 12px;
+      color: var(--text-light);
+      font-size: 16px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* FEATURES TABS */
+    .features-section {
+      padding: 80px 48px;
+      background: var(--cream);
+    }
+
+    .feature-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .feature-tab {
+      position: relative;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 220px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+      transition: all 0.25s;
+      border: 2px solid transparent;
+      overflow: visible;
+    }
+
+    .feature-tab:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      border-color: var(--green-light);
+    }
+
+    .tab-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .tab-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .tab-sub {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+
+    .tab-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+      min-width: 180px;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .feature-tab:hover .tab-dropdown {
+      display: block;
+    }
+
+    .tab-dropdown-item {
+      padding: 11px 18px;
+      font-size: 13px;
+      color: var(--text);
+      border-bottom: 1px solid #f5efe6;
+      transition: background 0.15s;
+    }
+
+    .tab-dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .tab-dropdown-item:hover {
+      background: var(--cream);
+      color: var(--green);
+    }
+
+
+    .schemes-section {
+      padding: 80px 48px;
+      background: var(--cream-dark);
+    }
+
+    .schemes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .scheme-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .scheme-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .scheme-card-top {
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .scheme-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .scheme-name {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .scheme-short {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    .scheme-body {
+      padding: 0 24px 24px;
+      border-top: 1px solid #f5efe6;
+      display: none;
+    }
+
+    .scheme-body.active {
+      display: block;
+    }
+
+    .scheme-body p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+
+    .scheme-link {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 20px;
+      background: var(--brown);
+      color: #fff;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .scheme-link:hover {
+      background: var(--brown-dark);
+    }
+
+    .scheme-arrow {
+      margin-left: auto;
+      font-size: 18px;
+      color: var(--text-light);
+      transition: transform 0.2s;
+    }
+
+    .scheme-card.open .scheme-arrow {
+      transform: rotate(180deg);
+    }
+
+
+    .popular-section {
+      padding: 80px 48px;
+      background: var(--cream);
+    }
+
+    .popular-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .popular-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .popular-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .popular-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .popular-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .popular-type {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    .popular-rating {
+      margin-top: 8px;
+      color: #F59E0B;
+      font-size: 13px;
+    }
+
+
+    .women-section {
+      padding: 80px 48px;
+      background: #FDF6EE;
+    }
+
+    .women-banner {
+      background: linear-gradient(135deg, #6D4C41 0%, #4E342E 100%);
+      border-radius: 20px;
+      padding: 48px;
+      max-width: 1100px;
+      margin: 0 auto 48px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .women-banner-text {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .women-banner-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .women-banner-text p {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 15px;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    .women-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .women-stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .women-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #C8A27C;
+      font-weight: 700;
+    }
+
+    .women-stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 2px;
+    }
+
+    .women-icon-block {
+      font-size: 80px;
+    }
+
+    .women-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .women-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+      border-left: 4px solid var(--brown);
+      transition: all 0.2s;
+    }
+
+    .women-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+    }
+
+    .women-card-emoji {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .women-card-name {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .women-card-type {
+      font-size: 13px;
+      color: var(--brown);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .women-card-desc {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .women-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+
+    .reviews-section {
+      padding: 80px 48px;
+      background: var(--cream-dark);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+      position: relative;
+    }
+
+    .review-quote {
+      font-size: 40px;
+      color: var(--cream-dark);
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .review-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #f5efe6;
+    }
+
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: var(--cream-dark);
+    }
+
+    .review-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .review-role {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .review-stars {
+      color: #F59E0B;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+
+    .contact-section {
+      background: var(--green);
+      padding: 80px 48px;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .contact-section p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+
+    .contact-grid {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 20px 32px;
+      color: #fff;
+    }
+
+    .contact-item-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 6px;
+    }
+
+    .contact-item-val {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown-dark);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+
+    footer span {
+      color: #C8A27C;
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <nav>
+    <div class="nav-logo"><span class="gram">Gram</span><span class="setu">Setu</span></div>
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Search sellers, services...">
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="index.html">Home ▾</a>
+        <div class="nav-dropdown-menu">
+          <span class="menu-label">Navigate</span>
+          <a href="index.html">🏠 Home</a>
+          <a href="index.html#schemes">🌾 Gov Schemes</a>
+          <a href="index.html#women">👩 Women Entrepreneurs</a>
+          <a href="index.html#reviews">⭐ Reviews</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#">Marketplace ▾</a>
+        <div class="nav-dropdown-menu">
+          <span class="menu-label">Categories</span>
+          <a href="#">🥦 Vegetables & Fruits</a>
+          <a href="#">🌾 Grains & Pulses</a>
+          <a href="#">🧶 Handicrafts</a>
+          <a href="#">🥛 Dairy Products</a>
+          <a href="#">🌿 Organic Products</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#">Education ▾</a>
+        <div class="nav-dropdown-menu">
+          <span class="menu-label">Resources</span>
+          <a href="#">📚 Scholarships</a>
+          <a href="#">💻 Online Courses</a>
+          <a href="#">🛠️ Skill Training</a>
+          <a href="#">📜 Certifications</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#">Healthcare ▾</a>
+        <div class="nav-dropdown-menu">
+          <span class="menu-label">Services</span>
+          <a href="#">🏥 Nearby Clinics</a>
+          <a href="#">🩺 Health Camps</a>
+          <a href="#">💊 Medical Help</a>
+          <a href="#">🚑 Emergency Info</a>
+        </div>
+      </div>
+      <div class="login-dropdown">
+        <a href="#" class="login-btn">Login / Register ▾</a>
+        <div class="login-dropdown-menu">
+          <a href="login.html">👤 User Login</a>
+          <a href="register-enterprise.html">🏢 Register Enterprise</a>
+          <a href="register-service.html">🛠️ Register Service</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tagline">Bridging Rural India with Opportunity</div>
+      <div class="hero-title"><span class="gram">Gram</span><span class="setu">Setu</span></div>
+      <p class="hero-sub">Connecting rural entrepreneurs, artisans & service providers<br>with buyers, tourists and
+        traders across India</p>
+      <div class="hero-actions">
+        <a href="register-enterprise.html" class="hero-btn hero-btn-primary">Register Your Business</a>
+        <a href="#schemes" class="hero-btn hero-btn-secondary">Explore Schemes</a>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">2,400+</div>
+      <div class="stat-label">Registered Sellers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">180+</div>
+      <div class="stat-label">Villages Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Gov Schemes Listed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">640+</div>
+      <div class="stat-label">Women Entrepreneurs</div>
+    </div>
+  </div>
+
+  < <section class="features-section">
+    <div class="section-header">
+      <div class="section-label">What We Offer</div>
+      <div class="section-title">Everything Rural India <span>Needs</span></div>
+      <p class="section-desc">From government schemes to local marketplaces, GramSetu is your one-stop platform for
+        rural empowerment.</p>
+    </div>
+    <div class="feature-tabs">
+      <div class="feature-tab">
+        <div class="tab-icon">🌾</div>
+        <div class="tab-title">Government Schemes</div>
+        <div class="tab-sub">Subsidies & financial aid</div>
+        <div class="tab-dropdown">
+          <div class="tab-dropdown-item">PM Kisan Yojana</div>
+          <div class="tab-dropdown-item">Ayushman Bharat</div>
+          <div class="tab-dropdown-item">PM Awas Yojana</div>
+          <div class="tab-dropdown-item">MUDRA Yojana</div>
+          <div class="tab-dropdown-item">Startup India</div>
+        </div>
+      </div>
+      <div class="feature-tab">
+        <div class="tab-icon">🛒</div>
+        <div class="tab-title">Farmer Marketplace</div>
+        <div class="tab-sub">Buy & sell local produce</div>
+        <div class="tab-dropdown">
+          <div class="tab-dropdown-item">Vegetables & Fruits</div>
+          <div class="tab-dropdown-item">Grains & Pulses</div>
+          <div class="tab-dropdown-item">Organic Products</div>
+        </div>
+      </div>
+      <div class="feature-tab">
+        <div class="tab-icon">📚</div>
+        <div class="tab-title">Education Resources</div>
+        <div class="tab-sub">Scholarships & skill training</div>
+        <div class="tab-dropdown">
+          <div class="tab-dropdown-item">Scholarships</div>
+          <div class="tab-dropdown-item">Online Courses</div>
+          <div class="tab-dropdown-item">Skill Training</div>
+        </div>
+      </div>
+      <div class="feature-tab">
+        <div class="tab-icon">🏥</div>
+        <div class="tab-title">Healthcare Support</div>
+        <div class="tab-sub">Health camps & clinics</div>
+        <div class="tab-dropdown">
+          <div class="tab-dropdown-item">Nearby Clinics</div>
+          <div class="tab-dropdown-item">Health Camps</div>
+          <div class="tab-dropdown-item">Medical Help</div>
+        </div>
+      </div>
+      <div class="feature-tab">
+        <div class="tab-icon">👩‍💼</div>
+        <div class="tab-title">Women Enterprise</div>
+        <div class="tab-sub">Women-led businesses</div>
+        <div class="tab-dropdown">
+          <div class="tab-dropdown-item">SHG Directory</div>
+          <div class="tab-dropdown-item">Women Schemes</div>
+          <div class="tab-dropdown-item">Mentorship</div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+    <section class="schemes-section" id="schemes">
+      <div class="section-header">
+        <div class="section-label">Government Programs</div>
+        <div class="section-title">Popular <span>Schemes</span> for You</div>
+        <p class="section-desc">Click on any scheme to learn more and check if your business is eligible.</p>
+      </div>
+      <div class="schemes-grid">
+
+        <div class="scheme-card" onclick="toggleScheme(this)">
+          <div class="scheme-card-top">
+            <div class="scheme-icon" style="background:#E8F5E9;">🌾</div>
+            <div>
+              <div class="scheme-name">PM Kisan Yojana</div>
+              <div class="scheme-short">₹6,000/year for farmers</div>
+            </div>
+            <div class="scheme-arrow">⌄</div>
+          </div>
+          <div class="scheme-body">
+            <p>Provides direct income support of ₹6,000 per year to small and marginal farmers in three equal
+              installments
+              to help cover agricultural expenses.</p>
+            <a href="scheme-pmkisan.html" class="scheme-link">Learn More & Apply →</a>
+          </div>
+        </div>
+
+        <div class="scheme-card" onclick="toggleScheme(this)">
+          <div class="scheme-card-top">
+            <div class="scheme-icon" style="background:#E3F2FD;">🏥</div>
+            <div>
+              <div class="scheme-name">Ayushman Bharat</div>
+              <div class="scheme-short">₹5 lakh health cover/family</div>
+            </div>
+            <div class="scheme-arrow">⌄</div>
+          </div>
+          <div class="scheme-body">
+            <p>Health insurance scheme providing coverage up to ₹5 lakh per family per year for secondary and tertiary
+              care hospitalisation across India.</p>
+            <a href="scheme-ayushman.html" class="scheme-link">Learn More & Apply →</a>
+          </div>
+        </div>
+
+        <div class="scheme-card" onclick="toggleScheme(this)">
+          <div class="scheme-card-top">
+            <div class="scheme-icon" style="background:#FFF3E0;">🏠</div>
+            <div>
+              <div class="scheme-name">PM Awas Yojana</div>
+              <div class="scheme-short">Affordable rural housing</div>
+            </div>
+            <div class="scheme-arrow">⌄</div>
+          </div>
+          <div class="scheme-body">
+            <p>Financial assistance for rural families to construct their own homes, promoting dignified living
+              conditions
+              across villages in India.</p>
+            <a href="scheme-awas.html" class="scheme-link">Learn More & Apply →</a>
+          </div>
+        </div>
+
+        <div class="scheme-card" onclick="toggleScheme(this)">
+          <div class="scheme-card-top">
+            <div class="scheme-icon" style="background:#FCE4EC;">💰</div>
+            <div>
+              <div class="scheme-name">MUDRA Yojana</div>
+              <div class="scheme-short">Business loans up to ₹10 lakh</div>
+            </div>
+            <div class="scheme-arrow">⌄</div>
+          </div>
+          <div class="scheme-body">
+            <p>Provides micro-finance loans to small businesses and entrepreneurs who are not able to access formal
+              banking channels, up to ₹10 lakh.</p>
+            <a href="scheme-mudra.html" class="scheme-link">Learn More & Apply →</a>
+          </div>
+        </div>
+
+        <div class="scheme-card" onclick="toggleScheme(this)">
+          <div class="scheme-card-top">
+            <div class="scheme-icon" style="background:#F3E5F5;">🚀</div>
+            <div>
+              <div class="scheme-name">Startup India</div>
+              <div class="scheme-short">Tax & regulatory benefits</div>
+            </div>
+            <div class="scheme-arrow">⌄</div>
+          </div>
+          <div class="scheme-body">
+            <p>Government initiative to build a strong ecosystem for nurturing innovation and startups, offering tax
+              exemptions, easier compliance and funding access.</p>
+            <a href="scheme-startup.html" class="scheme-link">Learn More & Apply →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="popular-section">
+      <div class="section-header">
+        <div class="section-label">Discover Nearby</div>
+        <div class="section-title">Popular in <span>Your Area</span></div>
+      </div>
+      <div class="popular-grid">
+        <div class="popular-card">
+          <div class="popular-avatar" style="background:#E8F5E9;">🌿</div>
+          <div>
+            <div class="popular-name">Village Fertilizer Supplier</div>
+            <div class="popular-type">Agriculture • Ludhiana</div>
+            <div class="popular-rating">★★★★★ <span style="color:#888;font-size:12px;">(48 reviews)</span></div>
+          </div>
+        </div>
+        <div class="popular-card">
+          <div class="popular-avatar" style="background:#FFF3E0;">🥛</div>
+          <div>
+            <div class="popular-name">Sharma Dairy Farm</div>
+            <div class="popular-type">Dairy Products • Punjab</div>
+            <div class="popular-rating">★★★★☆ <span style="color:#888;font-size:12px;">(31 reviews)</span></div>
+          </div>
+        </div>
+        <div class="popular-card">
+          <div class="popular-avatar" style="background:#E8F5E9;">🥦</div>
+          <div>
+            <div class="popular-name">Local Organic Vegetables</div>
+            <div class="popular-type">Fresh Produce • Amritsar</div>
+            <div class="popular-rating">★★★★★ <span style="color:#888;font-size:12px;">(62 reviews)</span></div>
+          </div>
+        </div>
+        <div class="popular-card">
+          <div class="popular-avatar" style="background:#FCE4EC;">🧵</div>
+          <div>
+            <div class="popular-name">Phulkari Handicrafts</div>
+            <div class="popular-type">Handmade Crafts • Patiala</div>
+            <div class="popular-rating">★★★★★ <span style="color:#888;font-size:12px;">(89 reviews)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="women-section">
+      <div class="women-banner">
+        <div class="women-banner-text">
+          <div class="women-badge">✦ Women-Led Enterprises</div>
+          <h2>Celebrating the Women<br>Powering Rural India</h2>
+          <p>GramSetu specially highlights and supports women entrepreneurs and self-help groups, connecting them to
+            wider
+            markets and government schemes designed for them.</p>
+          <div class="women-stats">
+            <div>
+              <div class="women-stat-num">640+</div>
+              <div class="women-stat-label">Women Registered</div>
+            </div>
+            <div>
+              <div class="women-stat-num">12</div>
+              <div class="women-stat-label">Schemes Available</div>
+            </div>
+            <div>
+              <div class="women-stat-num">95%</div>
+              <div class="women-stat-label">Satisfaction Rate</div>
+            </div>
+          </div>
+        </div>
+        <div class="women-icon-block">👩‍🌾</div>
+      </div>
+      <div class="women-grid">
+        <div class="women-card">
+          <div class="women-card-emoji">🧶</div>
+          <div class="women-card-name">Sita Devi</div>
+          <div class="women-card-type">Handmade Crafts & Textiles</div>
+          <div class="women-card-desc">Member of Asha Self Help Group. Creates beautiful Phulkari embroidery and
+            hand-woven fabrics sold across Punjab.</div>
+          <div class="women-verified">✔ Verified Enterprise</div>
+        </div>
+        <div class="women-card">
+          <div class="women-card-emoji">✂️</div>
+          <div class="women-card-name">Anita Sharma</div>
+          <div class="women-card-type">Village Tailoring Service</div>
+          <div class="women-card-desc">Runs a boutique tailoring unit employing 4 local women, specialising in
+            traditional
+            and modern garments.</div>
+          <div class="women-verified">✔ Verified Enterprise</div>
+        </div>
+        <div class="women-card">
+          <div class="women-card-emoji">🥛</div>
+          <div class="women-card-name">Meena Kaur</div>
+          <div class="women-card-type">Dairy Entrepreneur</div>
+          <div class="women-card-desc">Manages a 12-cow dairy producing fresh milk and paneer, supplying to 3 nearby
+            villages daily.</div>
+          <div class="women-verified">✔ Verified Enterprise</div>
+        </div>
+        <div class="women-card">
+          <div class="women-card-emoji">🌿</div>
+          <div class="women-card-name">Ranjit Bai</div>
+          <div class="women-card-type">Organic Farming</div>
+          <div class="women-card-desc">Pioneered chemical-free farming across 2 acres, now mentoring 15 women in
+            sustainable agriculture practices.</div>
+          <div class="women-verified">✔ Verified Enterprise</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="reviews-section">
+      <div class="section-header">
+        <div class="section-label">Testimonials</div>
+        <div class="section-title">What People <span>Say</span></div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-text">GramSetu helped me find government subsidies I didn't even know I was eligible for.
+            My
+            income has increased by 40% this year.</div>
+          <div class="review-author">
+            <div class="review-avatar">👩</div>
+            <div>
+              <div class="review-name">Rita Devi</div>
+              <div class="review-role">Milk Shop Owner, Ludhiana</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-text">I connected with three new bulk buyers for my wheat crop through the platform. No
+            middlemen, fair prices — finally!</div>
+          <div class="review-author">
+            <div class="review-avatar">👨</div>
+            <div>
+              <div class="review-name">Mahesh Kumar</div>
+              <div class="review-role">Wheat Farmer, Amritsar</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-text">The healthcare section helped me locate a free health camp nearby. Very useful for
+            our
+            village where clinics are far away.</div>
+          <div class="review-author">
+            <div class="review-avatar">👩</div>
+            <div>
+              <div class="review-name">Sunita Rani</div>
+              <div class="review-role">Village Teacher, Patiala</div>
+              <div class="review-stars">★★★★☆</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="contact-section">
+      <h2>Need Help?</h2>
+      <p>We are here to support you every step of the way.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val">support@gramsetu.in</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">Helpline</div>
+          <div class="contact-item-val">1800-123-456</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-label">WhatsApp</div>
+          <div class="contact-item-val">+91 98765 43210</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 <span>GramSetu</span> — Bridging Rural India with Opportunity
+    </footer>
+
+    <script>
+      function toggleScheme(card) {
+        const body = card.querySelector('.scheme-body');
+        const isOpen = card.classList.contains('open');
+        document.querySelectorAll('.scheme-card').forEach(c => {
+          c.classList.remove('open');
+          c.querySelector('.scheme-body').classList.remove('active');
+        });
+        if (!isOpen) {
+          card.classList.add('open');
+          body.classList.add('active');
+        }
+      }
+    </script>
+</body>
+
+</html>

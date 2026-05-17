@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PM Kisan Yojana – GramSetu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --brown: #6D4C41; --brown-dark: #4E342E; --green: #2E7D32; --cream: #F5EFE6; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: #2C1A12; }
+
+    header {
+      background: var(--green);
+      padding: 18px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .header-logo { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; }
+    .header-logo .gram { color: #C8A27C; }
+    .header-logo .setu { color: #8BC34A; }
+    .back-btn {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .back-btn:hover { color: #fff; }
+
+    .hero-scheme {
+      background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 60%, #388E3C 100%);
+      padding: 64px 48px;
+      display: flex; align-items: center; gap: 48px; flex-wrap: wrap;
+    }
+    .scheme-hero-text { flex: 1; min-width: 300px; }
+    .scheme-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 14px; border-radius: 20px;
+      font-size: 11px; color: rgba(255,255,255,0.8);
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .scheme-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px; font-weight: 900; color: #fff; line-height: 1.2;
+    }
+    .scheme-hero-sub { color: rgba(255,255,255,0.8); font-size: 17px; margin-top: 14px; line-height: 1.7; max-width: 500px; }
+    .scheme-hero-amount {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px; padding: 20px 28px; margin-top: 24px;
+      display: inline-block;
+    }
+    .amount-val { font-family: 'Playfair Display', serif; font-size: 36px; color: #C8A27C; font-weight: 700; }
+    .amount-label { color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 4px; }
+    .scheme-hero-img { width: 340px; border-radius: 16px; overflow: hidden; flex-shrink: 0; }
+    .scheme-hero-img img { width: 100%; height: 240px; object-fit: cover; display: block; }
+
+    .content { max-width: 1100px; margin: 0 auto; padding: 64px 48px; }
+
+    .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
+
+    .content-block { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.07); margin-bottom: 24px; }
+    .content-block h2 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--green); margin-bottom: 16px; }
+    .content-block p { font-size: 15px; line-height: 1.8; color: #555; }
+    .content-block img { width: 100%; border-radius: 10px; margin-top: 20px; height: 220px; object-fit: cover; }
+
+    .benefits-list { list-style: none; margin-top: 16px; }
+    .benefits-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid #f5efe6;
+      font-size: 14px; color: #444; line-height: 1.6;
+    }
+    .benefits-list li:last-child { border-bottom: none; }
+    .benefit-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+    .sidebar-block { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.07); margin-bottom: 20px; }
+    .sidebar-block h3 { font-size: 16px; font-weight: 700; color: var(--brown); margin-bottom: 14px; }
+    .sidebar-stat { padding: 10px 0; border-bottom: 1px solid #f5efe6; }
+    .sidebar-stat:last-child { border-bottom: none; }
+    .sidebar-stat-label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sidebar-stat-val { font-size: 18px; font-weight: 700; color: var(--text); margin-top: 2px; font-family: 'Playfair Display', serif; }
+
+    /* ELIGIBILITY CHECKER */
+    .eligibility-section { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .eligibility-section h2 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--brown); margin-bottom: 8px; }
+    .eligibility-section p { color: #888; font-size: 14px; margin-bottom: 24px; }
+
+    .question-block { margin-bottom: 20px; }
+    .question-block label { font-size: 14px; font-weight: 600; color: #333; display: block; margin-bottom: 10px; }
+    .radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .radio-option {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 18px;
+      border: 1.5px solid #e5e0dc;
+      border-radius: 24px; cursor: pointer;
+      font-size: 13px; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .radio-option input { display: none; }
+    .radio-option:has(input:checked) { border-color: var(--green); background: var(--green); color: #fff; }
+
+    .check-btn {
+      padding: 14px 32px;
+      background: var(--brown); color: #fff;
+      border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s; margin-top: 8px;
+    }
+    .check-btn:hover { background: var(--brown-dark); }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .result-box.eligible { background: #E8F5E9; color: var(--green); border: 1.5px solid #A5D6A7; }
+    .result-box.not-eligible { background: #FFF3E0; color: #E65100; border: 1.5px solid #FFCC80; }
+
+    .apply-banner {
+      background: linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%);
+      border-radius: 16px; padding: 36px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px; margin-top: 32px;
+    }
+    .apply-banner-text h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: #fff; }
+    .apply-banner-text p { color: rgba(255,255,255,0.75); font-size: 14px; margin-top: 6px; }
+    .apply-btn {
+      padding: 14px 28px;
+      background: #fff; color: var(--brown);
+      border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .apply-btn:hover { background: var(--cream); }
+
+    footer { background: var(--brown-dark); color: rgba(255,255,255,0.7); text-align: center; padding: 20px; font-size: 13px; }
+    footer span { color: #C8A27C; font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-logo"><span class="gram">Gram</span><span class="setu">Setu</span></div>
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </header>
+
+  <div class="hero-scheme">
+    <div class="scheme-hero-text">
+      <div class="scheme-badge">🌾 Government Scheme</div>
+      <div class="scheme-hero-title">PM Kisan<br>Yojana</div>
+      <p class="scheme-hero-sub">Direct income support for small and marginal farmers across India to help meet agricultural and domestic needs.</p>
+      <div class="scheme-hero-amount">
+        <div class="amount-val">₹6,000 / year</div>
+        <div class="amount-label">Paid in 3 installments of ₹2,000 each</div>
+      </div>
+    </div>
+    <div class="scheme-hero-img">
+      <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600" alt="Farming"/>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="two-col">
+      <div>
+        <div class="content-block">
+          <h2>About the Scheme</h2>
+          <p>The Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a Central Sector scheme that provides income support to all landholding farmer families across India. Launched in February 2019, the scheme transfers ₹6,000 per year directly into the bank accounts of eligible farmers in three equal installments of ₹2,000.</p>
+          <img src="https://images.unsplash.com/photo-1598514982846-0f4e45b5e6e1?w=800" alt="Farmers"/>
+        </div>
+
+        <div class="content-block">
+          <h2>Enterprise Benefits</h2>
+          <ul class="benefits-list">
+            <li><span class="benefit-icon">✅</span> Helps cover cost of seeds, fertilizers and agricultural equipment upfront</li>
+            <li><span class="benefit-icon">✅</span> Improves seasonal crop productivity and output quality</li>
+            <li><span class="benefit-icon">✅</span> Supports small farm businesses with predictable cash flow</li>
+            <li><span class="benefit-icon">✅</span> Encourages sustainable and diversified agricultural practices</li>
+            <li><span class="benefit-icon">✅</span> Reduces dependency on informal credit and moneylenders</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="sidebar-block">
+          <h3>Quick Facts</h3>
+          <div class="sidebar-stat">
+            <div class="sidebar-stat-label">Annual Benefit</div>
+            <div class="sidebar-stat-val">₹6,000</div>
+          </div>
+          <div class="sidebar-stat">
+            <div class="sidebar-stat-label">Installments</div>
+            <div class="sidebar-stat-val">3 × ₹2,000</div>
+          </div>
+          <div class="sidebar-stat">
+            <div class="sidebar-stat-label">Launched</div>
+            <div class="sidebar-stat-val">Feb 2019</div>
+          </div>
+          <div class="sidebar-stat">
+            <div class="sidebar-stat-label">Beneficiaries</div>
+            <div class="sidebar-stat-val">11 Crore+</div>
+          </div>
+          <div class="sidebar-stat">
+            <div class="sidebar-stat-label">Ministry</div>
+            <div class="sidebar-stat-val" style="font-size:13px;">Agriculture & Farmers Welfare</div>
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <h3>Eligibility Criteria</h3>
+          <ul class="benefits-list">
+            <li><span class="benefit-icon">🔹</span> Must be a landholding farmer family</li>
+            <li><span class="benefit-icon">🔹</span> Land must be in farmer's name</li>
+            <li><span class="benefit-icon">🔹</span> Must have a bank account (Aadhaar linked)</li>
+            <li><span class="benefit-icon">🔹</span> Excludes institutional land holders and government employees</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ELIGIBILITY CHECKER -->
+    <div class="eligibility-section">
+      <h2>Check Your Eligibility</h2>
+      <p>Answer a few quick questions to find out if PM Kisan Yojana applies to your business or farm.</p>
+
+      <div class="question-block">
+        <label>1. Do you own agricultural land registered in your name?</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q1" value="yes"> Yes</label>
+          <label class="radio-option"><input type="radio" name="q1" value="no"> No</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>2. Do you have an Aadhaar-linked bank account?</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q2" value="yes"> Yes</label>
+          <label class="radio-option"><input type="radio" name="q2" value="no"> No</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>3. Are you or any family member a government employee or income tax payer?</label>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q3" value="yes"> Yes</label>
+          <label class="radio-option"><input type="radio" name="q3" value="no"> No</label>
+        </div>
+      </div>
+
+      <button class="check-btn" onclick="checkEligibility()">Check Eligibility →</button>
+
+      <div class="result-box eligible" id="result-eligible">
+        ✅ Great news! Based on your answers, you appear to be eligible for PM Kisan Yojana.<br>
+        <span style="font-weight:400;font-size:13px;">Click the button below to use this scheme in your GramSetu profile and get guidance on how to apply at your local Gram Panchayat office.</span>
+      </div>
+      <div class="result-box not-eligible" id="result-not">
+        ⚠️ Based on your answers, you may not be eligible for PM Kisan Yojana.<br>
+        <span style="font-weight:400;font-size:13px;">Don't worry — GramSetu has other schemes that may be a better fit for you. Check MUDRA Yojana or Startup India.</span>
+      </div>
+    </div>
+
+    <div class="apply-banner">
+      <div class="apply-banner-text">
+        <h3>Use this Scheme in Your Business</h3>
+        <p>Add PM Kisan Yojana to your GramSetu profile and get step-by-step guidance on applying.</p>
+      </div>
+      <button class="apply-btn" onclick="applyScheme()">Add to My Profile →</button>
+    </div>
+  </div>
+
+  <footer>© 2026 <span>GramSetu</span> — Bridging Rural India with Opportunity</footer>
+
+  <script>
+    function checkEligibility() {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const q3 = document.querySelector('input[name="q3"]:checked');
+      if (!q1 || !q2 || !q3) { alert('Please answer all questions first!'); return; }
+      document.getElementById('result-eligible').style.display = 'none';
+      document.getElementById('result-not').style.display = 'none';
+      document.getElementById('result-partial').style.display = 'none';
+      if (q1.value === 'yes' && q2.value === 'yes' && q3.value === 'no') {
+        document.getElementById('result-eligible').style.display = 'block';
+      } else if (q1.value === 'no') {
+        document.getElementById('result-not').innerHTML = '❌ Not Eligible — Land must be registered in your name to qualify for PM Kisan Yojana.<br><span style="font-weight:400;font-size:13px;">Consider MUDRA Yojana or Startup India which do not require land ownership.</span>';
+        document.getElementById('result-not').style.display = 'block';
+      } else if (q2.value === 'no') {
+        document.getElementById('result-not').innerHTML = '⚠️ You need an Aadhaar-linked bank account to receive PM Kisan installments.<br><span style="font-weight:400;font-size:13px;">Visit your nearest bank or Common Service Centre to open an account and link your Aadhaar. Once done, you may qualify.</span>';
+        document.getElementById('result-not').style.display = 'block';
+      } else if (q3.value === 'yes') {
+        document.getElementById('result-not').innerHTML = '❌ Not Applicable — Government employees and income tax payers are excluded from PM Kisan Yojana.<br><span style="font-weight:400;font-size:13px;">You may still benefit from Startup India or MUDRA Yojana schemes.</span>';
+        document.getElementById('result-not').style.display = 'block';
+      }
+    }
+    function applyScheme() {
+      alert('✅ PM Kisan Yojana has been added to your GramSetu profile!\n\nVisit your nearest Gram Panchayat or go to pmkisan.gov.in to complete your application.');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GramSetu – Register Enterprise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --brown: #6D4C41; --brown-dark: #4E342E;
+      --green: #2E7D32; --cream: #F5EFE6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-image: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600");
+      background-size: cover; background-position: center;
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px 20px;
+    }
+    body::before {
+      content: ""; position: absolute; inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .card {
+      position: relative; z-index: 1;
+      background: #fff;
+      border-radius: 20px;
+      width: 520px;
+      padding: 40px 44px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .card-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 900;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+    .card-logo .gram { color: #6D4C41; }
+    .card-logo .setu { color: #2E7D32; }
+
+    .card-title {
+      text-align: center;
+      font-size: 20px; font-weight: 700;
+      color: #2C1A12; margin-bottom: 4px;
+      margin-top: 16px;
+    }
+    .card-sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 28px; }
+
+    .women-check {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px;
+      background: #FDF6EE;
+      border: 1.5px solid #e8d5c4;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    .women-check input[type="checkbox"] { width: auto; accent-color: var(--brown); transform: scale(1.2); }
+    .women-check label { margin: 0; font-size: 13px; font-weight: 600; color: var(--brown-dark); cursor: pointer; }
+    .women-check-desc { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 14px; }
+    label { font-size: 11px; font-weight: 600; color: #666; display: block; margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e5e0dc;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      color: #333;
+      outline: none;
+      background: #fafafa;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--brown); background: #fff; }
+    input.error, select.error, textarea.error { border-color: #e53935; background: #fff8f8; }
+    .err-msg { font-size: 11px; color: #e53935; margin-top: 4px; display: none; }
+    .err-msg.show { display: block; }
+    textarea { resize: vertical; min-height: 80px; }
+
+    .submit-btn {
+      width: 100%; padding: 14px;
+      background: var(--brown); color: #fff;
+      border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s; margin-top: 6px;
+    }
+    .submit-btn:hover { background: var(--brown-dark); }
+
+    .login-link { margin-top: 16px; font-size: 13px; color: #888; text-align: center; }
+    .login-link a { color: var(--green); font-weight: 600; text-decoration: none; }
+
+    .step-indicator {
+      display: flex; justify-content: center;
+      gap: 8px; margin-bottom: 24px;
+    }
+    .step { width: 32px; height: 4px; border-radius: 2px; background: #e5e0dc; }
+    .step.active { background: var(--brown); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-logo"><span class="gram">Gram</span><span class="setu">Setu</span></div>
+    <div class="step-indicator">
+      <div class="step active"></div>
+      <div class="step active"></div>
+      <div class="step"></div>
+    </div>
+    <div class="card-title">Register Your Enterprise</div>
+    <p class="card-sub">Join thousands of rural businesses on GramSetu</p>
+
+    <div class="women-check">
+      <input type="checkbox" id="womenLed"/>
+      <div>
+        <label for="womenLed">👩 This is a Women-Led Enterprise</label>
+        <div class="women-check-desc">Get featured in our Women Entrepreneurs section & access exclusive schemes</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="r-name" placeholder="Your name"/>
+        <div class="err-msg" id="r-name-err">Name is required.</div>
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" id="r-age" placeholder="Age"/>
+        <div class="err-msg" id="r-age-err">Enter a valid age (18–100).</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Gender</label>
+        <select id="r-gender">
+          <option value="">Select</option>
+          <option>Female</option>
+          <option>Male</option>
+          <option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+        <div class="err-msg" id="r-gender-err">Please select a gender.</div>
+      </div>
+      <div class="form-group">
+        <label>Contact Number</label>
+        <input type="tel" id="r-phone" placeholder="+91 XXXXX XXXXX"/>
+        <div class="err-msg" id="r-phone-err">Enter a valid 10-digit phone number.</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Type of Enterprise</label>
+        <select id="r-type">
+          <option value="">Select type</option>
+          <option>Agriculture / Farming</option>
+          <option>Dairy</option>
+          <option>Handicrafts</option>
+          <option>Food Processing</option>
+          <option>Textile</option>
+          <option>Other</option>
+        </select>
+        <div class="err-msg" id="r-type-err">Please select an enterprise type.</div>
+      </div>
+      <div class="form-group">
+        <label>Monthly Income (₹)</label>
+        <input type="text" id="r-income" placeholder="e.g. 15000"/>
+        <div class="err-msg" id="r-income-err">Please enter your monthly income.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Address of Enterprise</label>
+      <textarea id="r-address" placeholder="Village, District, State, PIN code"></textarea>
+      <div class="err-msg" id="r-address-err">Address is required.</div>
+    </div>
+
+    <div class="form-group">
+      <label>Specialities / Products</label>
+      <textarea id="r-spec" placeholder="Describe what your enterprise offers..."></textarea>
+      <div class="err-msg" id="r-spec-err">Please describe your specialities.</div>
+    </div>
+
+    <button class="submit-btn" onclick="registerEnterprise()">Register Enterprise →</button>
+    <div class="login-link">Already registered? <a href="login.html">Login here</a></div>
+  </div>
+
+  <script>
+    function setErr(id, errId, show) {
+      const el = document.getElementById(id);
+      const err = document.getElementById(errId);
+      el.classList.toggle('error', show);
+      err.classList.toggle('show', show);
+    }
+    function registerEnterprise() {
+      let valid = true;
+      const name = document.getElementById('r-name').value.trim();
+      const age = parseInt(document.getElementById('r-age').value);
+      const gender = document.getElementById('r-gender').value;
+      const phone = document.getElementById('r-phone').value.trim();
+      const type = document.getElementById('r-type').value;
+      const income = document.getElementById('r-income').value.trim();
+      const address = document.getElementById('r-address').value.trim();
+      const spec = document.getElementById('r-spec').value.trim();
+
+      if (!name) { setErr('r-name','r-name-err',true); valid=false; } else setErr('r-name','r-name-err',false);
+      if (!age || age < 18 || age > 100) { setErr('r-age','r-age-err',true); valid=false; } else setErr('r-age','r-age-err',false);
+      if (!gender) { setErr('r-gender','r-gender-err',true); valid=false; } else setErr('r-gender','r-gender-err',false);
+      if (!/^\d{10}$/.test(phone.replace(/\s|\+91/g,''))) { setErr('r-phone','r-phone-err',true); valid=false; } else setErr('r-phone','r-phone-err',false);
+      if (!type) { setErr('r-type','r-type-err',true); valid=false; } else setErr('r-type','r-type-err',false);
+      if (!income) { setErr('r-income','r-income-err',true); valid=false; } else setErr('r-income','r-income-err',false);
+      if (!address) { setErr('r-address','r-address-err',true); valid=false; } else setErr('r-address','r-address-err',false);
+      if (!spec) { setErr('r-spec','r-spec-err',true); valid=false; } else setErr('r-spec','r-spec-err',false);
+
+      if (!valid) return;
+      const women = document.getElementById('womenLed').checked;
+      let msg = '🎉 Enterprise Registered Successfully on GramSetu!';
+      if (women) msg += '\n\n✨ Your enterprise has been flagged as Women-Led and will be featured in our special section!';
+      alert(msg);
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

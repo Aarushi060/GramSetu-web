@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayushman Bharat – GramSetu</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --brown: #6D4C41;
+      --brown-dark: #4E342E;
+      --green: #2E7D32;
+      --cream: #F5EFE6;
+      --blue: #1565C0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: #2C1A12;
+    }
+
+    header {
+      background: var(--green);
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .header-logo .gram {
+      color: #C8A27C;
+    }
+
+    .header-logo .setu {
+      color: #8BC34A;
+    }
+
+    .back-btn {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-btn:hover {
+      color: #fff;
+    }
+
+    .hero-scheme {
+      background: linear-gradient(135deg, #0D47A1 0%, #1565C0 60%, #1976D2 100%);
+      padding: 64px 48px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .scheme-hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .scheme-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .scheme-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .scheme-hero-sub {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 17px;
+      margin-top: 14px;
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .scheme-hero-amount {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 20px 28px;
+      margin-top: 24px;
+      display: inline-block;
+    }
+
+    .amount-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: #90CAF9;
+      font-weight: 700;
+    }
+
+    .amount-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .scheme-hero-img {
+      width: 340px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .scheme-hero-img img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 48px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+    }
+
+    .content-block {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+      margin-bottom: 24px;
+    }
+
+    .content-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    .content-block p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .content-block img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 20px;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .benefits-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f5efe6;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .benefits-list li:last-child {
+      border-bottom: none;
+    }
+
+    .benefit-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .eligibility-section {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+  <script>
+    function checkEligibility() {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const q3 = document.querySelector('input[name="q3"]:checked');
+
+      if (!q1 || !q2 || !q3) {
+        alert('Please answer all questions first!');
+        return;
+      }
+
+      document.getElementById('result-eligible').style.display = 'none';
+      document.getElementById('result-not').style.display = 'none';
+
+      let eligible = true;
+
+      if (q1.value === "no") eligible = false;
+      if (q2.value === "no") eligible = false;
+      if (q3.value === "yes") eligible = false;
+
+      if (eligible) {
+        document.getElementById('result-eligible').style.display = 'block';
+      } else {
+        document.getElementById('result-not').style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+
+</html>

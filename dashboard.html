@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GramSetu – Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --brown: #6D4C41; --brown-dark: #4E342E; --green: #2E7D32; --green-light: #4CAF50; --cream: #F5EFE6; --cream-dark: #EDE0D4; --text: #2C1A12; --text-light: #6B5B52; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 48px; background: rgba(46,125,50,0.97); box-shadow: 0 2px 20px rgba(0,0,0,0.15); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; }
+    .nav-logo .gram { color: #C8A27C; }
+    .nav-logo .setu { color: #8BC34A; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-right a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-right a:hover { color: #fff; }
+    .logout-btn { background: var(--brown); color: #fff !important; padding: 8px 18px; border-radius: 20px; font-size: 13px !important; font-weight: 600 !important; }
+    .logout-btn:hover { background: var(--brown-dark) !important; }
+
+    .dash-header { background: linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%); padding: 40px 48px; }
+    .dash-header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .dash-greeting { color: #fff; }
+    .dash-greeting h1 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; }
+    .dash-greeting p { color: rgba(255,255,255,0.75); font-size: 15px; margin-top: 6px; }
+    .dash-type-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); padding: 7px 16px; border-radius: 20px; color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 600; margin-top: 12px; }
+
+    .women-toggle-card { background: #fff; border-radius: 14px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); min-width: 280px; }
+    .women-toggle-text h3 { font-size: 15px; font-weight: 700; color: var(--brown); }
+    .women-toggle-text p { font-size: 12px; color: #999; margin-top: 3px; }
+    .toggle-switch { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; inset: 0; background: #ccc; border-radius: 26px; cursor: pointer; transition: background 0.3s; }
+    .toggle-slider::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform 0.3s; }
+    .toggle-switch input:checked + .toggle-slider { background: var(--brown); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); }
+
+    .dash-body { max-width: 1100px; margin: 0 auto; padding: 40px 48px; }
+
+    .women-banner { display: none; background: linear-gradient(135deg, #6D4C41 0%, #4E342E 100%); border-radius: 16px; padding: 24px 32px; margin-bottom: 32px; }
+    .women-banner.show { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .women-banner-icon { font-size: 40px; }
+    .women-banner-text h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; }
+    .women-banner-text p { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 4px; }
+    .women-scheme-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .women-pill { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); padding: 5px 14px; border-radius: 20px; font-size: 12px; color: rgba(255,255,255,0.85); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: #fff; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .stat-card-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; }
+    .stat-card-label { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+    .stat-card-icon { font-size: 24px; margin-bottom: 10px; }
+
+    .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+    .dash-card { background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); margin-bottom: 24px; }
+    .dash-card h2 { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+
+    .activity-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f5efe6; }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .activity-text { font-size: 14px; color: var(--text); }
+    .activity-time { font-size: 12px; color: #aaa; margin-top: 2px; }
+
+    .scheme-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f5efe6; }
+    .scheme-item:last-child { border-bottom: none; }
+    .scheme-item-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .scheme-item-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .scheme-item-status { font-size: 11px; margin-top: 3px; font-weight: 600; }
+    .status-active { color: var(--green); }
+    .status-pending { color: #F59E0B; }
+
+    .profile-card { background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); text-align: center; margin-bottom: 24px; }
+    .profile-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--cream-dark); display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 12px; }
+    .profile-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+    .profile-type { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+    .profile-verified { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 12px; color: var(--green); font-weight: 600; }
+    .edit-profile-btn { display: block; width: 100%; margin-top: 16px; padding: 10px; border: 1.5px solid var(--brown); color: var(--brown); background: transparent; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+    .edit-profile-btn:hover { background: var(--brown); color: #fff; }
+
+    .quick-links { display: flex; flex-direction: column; gap: 10px; }
+    .quick-link { display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: var(--cream); border-radius: 10px; text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; transition: background 0.2s; }
+    .quick-link:hover { background: var(--cream-dark); }
+    .quick-link-icon { font-size: 18px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span class="gram">Gram</span><span class="setu">Setu</span></div>
+  <div class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="index.html#schemes">Schemes</a>
+    <a href="#" class="logout-btn" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+<div class="dash-header">
+  <div class="dash-header-inner">
+    <div class="dash-greeting">
+      <h1 id="greeting-text">Welcome back!</h1>
+      <p>Here's what's happening with your GramSetu account today.</p>
+      <div class="dash-type-badge" id="type-badge">👤 User</div>
+    </div>
+    <div class="women-toggle-card" id="women-toggle-card" style="display:none;">
+      <div class="women-toggle-text">
+        <h3>Women-Led Enterprise</h3>
+        <p>Toggle to show/hide women features</p>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="womenToggle" onchange="toggleWomen()"/>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<div class="dash-body">
+  <div class="women-banner" id="women-banner">
+    <div class="women-banner-icon">👩‍💼</div>
+    <div class="women-banner-text">
+      <h3>Women-Led Enterprise Perks Active</h3>
+      <p>You are featured in GramSetu's Women Entrepreneurs section. Exclusive schemes available for you:</p>
+      <div class="women-scheme-pills">
+        <span class="women-pill">Mahila Udyam Nidhi</span>
+        <span class="women-pill">MUDRA – Shishu</span>
+        <span class="women-pill">Startup India (Women)</span>
+        <span class="women-pill">Annapurna Scheme</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-card-icon">👁️</div>
+      <div class="stat-card-num" style="color:var(--green);">142</div>
+      <div class="stat-card-label">Profile Views this Month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon">📩</div>
+      <div class="stat-card-num" style="color:var(--brown);">8</div>
+      <div class="stat-card-label">New Enquiries</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon">🌾</div>
+      <div class="stat-card-num" style="color:var(--green);">3</div>
+      <div class="stat-card-label">Active Schemes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon">⭐</div>
+      <div class="stat-card-num" style="color:#F59E0B;">4.8</div>
+      <div class="stat-card-label">Average Rating</div>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <div>
+      <div class="dash-card">
+        <h2>📋 Recent Activity</h2>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:var(--green);"></div>
+          <div>
+            <div class="activity-text">New enquiry from Rahul Traders, Amritsar</div>
+            <div class="activity-time">2 hours ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:var(--brown);"></div>
+          <div>
+            <div class="activity-text">PM Kisan Yojana application status updated</div>
+            <div class="activity-time">Yesterday</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:#F59E0B;"></div>
+          <div>
+            <div class="activity-text">Your profile was viewed 18 times today</div>
+            <div class="activity-time">Today</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:var(--green);"></div>
+          <div>
+            <div class="activity-text">Review received from Sunita Devi — ★★★★★</div>
+            <div class="activity-time">3 days ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <h2>🌾 My Schemes</h2>
+        <div class="scheme-item">
+          <div class="scheme-icon-item" style="background:#E8F5E9;font-size:18px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;">🌾</div>
+          <div>
+            <div class="scheme-item-name">PM Kisan Yojana</div>
+            <div class="scheme-item-status status-active">● Active — Next installment in 42 days</div>
+          </div>
+        </div>
+        <div class="scheme-item">
+          <div class="scheme-icon-item" style="background:#E3F2FD;font-size:18px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;">🏥</div>
+          <div>
+            <div class="scheme-item-name">Ayushman Bharat</div>
+            <div class="scheme-item-status status-active">● Active — Card issued</div>
+          </div>
+        </div>
+        <div class="scheme-item">
+          <div class="scheme-icon-item" style="background:#FCE4EC;font-size:18px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;">💰</div>
+          <div>
+            <div class="scheme-item-name">MUDRA Yojana</div>
+            <div class="scheme-item-status status-pending">● Pending — Documents under review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="profile-card">
+        <div class="profile-avatar">👩‍🌾</div>
+        <div class="profile-name" id="profile-name">GramSetu User</div>
+        <div class="profile-type" id="profile-type">User Account</div>
+        <div class="profile-verified">✔ Verified Profile</div>
+        <button class="edit-profile-btn">Edit Profile</button>
+      </div>
+
+      <div class="dash-card">
+        <h2>⚡ Quick Actions</h2>
+        <div class="quick-links">
+          <a href="index.html#schemes" class="quick-link"><span class="quick-link-icon">🌾</span> Browse Schemes</a>
+          <a href="index.html" class="quick-link"><span class="quick-link-icon">🛒</span> View Marketplace</a>
+          <a href="index.html" class="quick-link"><span class="quick-link-icon">👩‍💼</span> Women Entrepreneurs</a>
+          <a href="index.html" class="quick-link"><span class="quick-link-icon">📞</span> Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const type = sessionStorage.getItem('gs_type') || 'user';
+  const isWomen = sessionStorage.getItem('gs_women') === 'true';
+
+  const typeLabels = { user: '👤 User', enterprise: '🏢 Enterprise', service: '🛠️ Service Provider' };
+  const typeNames = { user: 'User Account', enterprise: 'Enterprise Account', service: 'Service Account' };
+
+  document.getElementById('type-badge').textContent = typeLabels[type] || '👤 User';
+  document.getElementById('profile-type').textContent = typeNames[type] || 'User Account';
+
+  if (type === 'enterprise' || type === 'service') {
+    document.getElementById('women-toggle-card').style.display = 'flex';
+    if (isWomen) {
+      document.getElementById('womenToggle').checked = true;
+      document.getElementById('women-banner').classList.add('show');
+    }
+  }
+
+  function toggleWomen() {
+    const checked = document.getElementById('womenToggle').checked;
+    const banner = document.getElementById('women-banner');
+    if (checked) { banner.classList.add('show'); } else { banner.classList.remove('show'); }
+    sessionStorage.setItem('gs_women', checked ? 'true' : 'false');
+  }
+
+  function logout() {
+    sessionStorage.clear();
+    window.location.href = 'login.html';
+  }
+</script>
+</body>
+</html>
